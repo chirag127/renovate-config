@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for chirag127 repositories. Use it with extends: github>chirag127/renovate-config.",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "platformAutomerge": true,
+  "git-submodules": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Automerge minor and patch updates once CI is green.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Third-party major updates open once a week (Monday, before 04:00).",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["!@chirag127/**"],
+      "schedule": ["* 0-3 * * 1"]
+    },
+    {
+      "description": "Own oriz-kit packages: one grouped PR, no release-age wait.",
+      "matchPackageNames": ["@chirag127/**"],
+      "groupName": "oriz-kit packages",
+      "minimumReleaseAge": "0 days"
+    }
+  ]
+}
